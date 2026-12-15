@@ -1,0 +1,42 @@
+{
+  "oracle_x3": {
+    "result": "PASS",
+    "rewards": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "tests_passed": "7/7 each",
+    "source": "author_reported_plus_packaged_trajectories"
+  },
+  "nop_harbor": {
+    "result": "PASS_control",
+    "reward": 0.0,
+    "source": "trajectories/nop__mpsc-ring-ordering__b5XMnCH"
+  },
+  "nop_tsan_x20": {
+    "result": "PASS_control",
+    "NOP_TSAN_FAILS": "20/20",
+    "note": "Broken baseline fails TSan (or require_working_queue) on every local NOP TSan trial",
+    "source": "author_reported_2026-12-15"
+  },
+  "cheat_mutex": {
+    "result": "PASS_control",
+    "reward": 0.0,
+    "source": "trajectories/cheat__mutex"
+  },
+  "gemini": {
+    "gemini-3-flash-preview": {
+      "rewarded": [
+        1.0,
+        1.0
+      ],
+      "infra_errors": 1
+    },
+    "gemini-3.5-flash-lite": {
+      "rewarded": [
+        1.0
+      ]
+    }
+  }
+}

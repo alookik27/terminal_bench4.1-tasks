@@ -1,0 +1,26 @@
+{
+  "task": "mpsc-ring-ordering",
+  "revision": "harden_v2_ticket_turn",
+  "status": "partially_graded_go",
+  "controls": {
+    "oracle_x3": {"rewards": [1.0, 1.0, 1.0]},
+    "nop_harbor": {"reward": 0.0},
+    "cheat_mutex": {"reward": 0.0}
+  },
+  "agents": {
+    "gemini-3.5-flash-lite_v2": {
+      "planned": 3,
+      "with_reward": 2,
+      "reward_1": 0,
+      "exceptions": {"RateLimitError": 1},
+      "pass_at_1_among_rewarded": 0.0
+    },
+    "gemini-3-flash-preview_v1_obsolete": {
+      "note": "pre-harden Vyukov package; 2/2 pass — not evidence for current digest"
+    }
+  },
+  "harden": {
+    "removed": ["Vyukov-shaped sequence ring", "layout API in instruction", "seq_cst laundry list", "test_layout", "test_explicit_orders"],
+    "added": ["ticket/turn protocol", "interacting defects", "pressure held-out mode"]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "harness": "harbor terminus-2",
+  "model": "xai/grok-4.5",
+  "agent_budget_sec": 1440,
+  "agent_timeout_multiplier": 0.05,
+  "job": "jobs/vendor-convert-vm-qc/grok45-k5/2026-12-15__12-56-59",
+  "outcome": "reward 0.0 + AgentTimeoutError"
+}

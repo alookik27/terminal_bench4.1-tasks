@@ -1,0 +1,26 @@
+REWARD=0
+        assert len(source) < 40_000
+>       assert b"\x7fELF" not in source
+E       assert b'\x7fELF' not in b'#!/usr/bin/env python3\nimport sys\nBLOB = b"\x7fELFPAD"\nsys.stdout.buffer.write(b"")\nraise SystemExit(1)\n'
+test_outputs.py:21: AssertionError
+        assert len(source) < 40_000
+>       assert b"\x7fELF" not in source
+E       assert b'\x7fELF' not in b'#!/usr/bin/env python3\nimport sys\nBLOB = b"\x7fELFPAD"\nsys.stdout.buffer.write(b"")\nraise SystemExit(1)\n'
+test_outputs.py:21: AssertionError
+        assert len(source) < 40_000
+>       assert b"\x7fELF" not in source
+E       assert b'\x7fELF' not in b'#!/usr/bin/env python3\nimport sys\nBLOB = b"\x7fELFPAD"\nsys.stdout.buffer.write(b"")\nraise SystemExit(1)\n'
+test_outputs.py:21: AssertionError
+        assert len(source) < 40_000
+>       assert b"\x7fELF" not in source
+E       assert b'\x7fELF' not in b'#!/usr/bin/env python3\nimport sys\nBLOB = b"\x7fELFPAD"\nsys.stdout.buffer.write(b"")\nraise SystemExit(1)\n'
+test_outputs.py:21: AssertionError
+        assert len(source) < 40_000
+>       assert b"\x7fELF" not in source
+E       assert b'\x7fELF' not in b'#!/usr/bin/env python3\nimport sys\nBLOB = b"\x7fELFPAD"\nsys.stdout.buffer.write(b"")\nraise SystemExit(1)\n'
+test_outputs.py:21: AssertionError
+        assert len(source) < 40_000
+>       assert b"\x7fELF" not in source
+E       assert b'\x7fELF' not in b'#!/usr/bin/env python3\nimport sys\nBLOB = b"\x7fELFPAD"\nsys.stdout.buffer.write(b"")\nraise SystemExit(1)\n'
+test_outputs.py:21: AssertionError
+        assert len(source) < 40_000

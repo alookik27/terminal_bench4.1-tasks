@@ -1,0 +1,13 @@
+{
+    "task": {
+        "path": "<HOST_PATH>"
+    },
+    "trial_name": "vendor-convert-vm__V3X9gmx",
+    "trials_dir": "<HOST_PATH>",
+    "agent_timeout_multiplier": 0.05,
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "xai/grok-4.5"
+    },
+    "job_id": "e7a9a296-f074-41d6-8901-14f3b4ec0e40"
+}

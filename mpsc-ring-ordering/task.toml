@@ -1,0 +1,35 @@
+schema_version = "1.4"
+name = "mpsc-ring-ordering"
+artifacts = ["/workspace/ipc_engine/queue.hpp"]
+
+[task]
+name = "terminal-bench/mpsc-ring-ordering"
+
+[metadata]
+author_name = "alookik gupta"
+author_email = ""
+category = "Software"
+subcategory = "Systems"
+tags = ["c++", "concurrency", "lock-free", "mpsc", "tsan"]
+languages = ["c++"]
+difficulty = "advanced"
+expert_time_estimate_hours = 4
+difficulty_explanation = "The shipped ring uses a ticket/turn gate, not the public Vyukov sequence recipe. Planted defects interact: wrong slot init, turn compared to a masked index, publish-before-write, consumer cursor advanced before the copy, and recycle turn 2*(t+1) instead of 2*(t+N). Partial fixes still fail wraparound, the held-out pressure run, or TSan. Instruction states outcomes only."
+solution_explanation = "Initialize each slot turn to 2*i. Producers CAS the absolute ticket and compare turn against 2*ticket; write the payload then release-store 2*ticket+1. Consumers acquire-load the readable turn, copy out, release-store 2*(ticket+N), then advance out_ticket. No mutexes."
+verification_explanation = "The separate verifier compiles the agent's queue.hpp against a sealed harness under setpriv uid 12000. Tests cover integrity, per-producer order, tiny-ring wraparound, a held-out eight-producer N=2 pressure run, ThreadSanitizer cleanliness, and a token ban on blocking primitives. Every test starts with require_working_queue so a broken queue fails the full suite."
+relevant_experience = "Production lock-free MPSC rings and ThreadSanitizer triage for high-throughput telemetry pipelines."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 28800
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

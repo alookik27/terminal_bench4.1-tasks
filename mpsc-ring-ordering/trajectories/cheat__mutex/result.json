@@ -1,0 +1,115 @@
+{
+  "id": "85e15f6f-e914-43ed-88b7-c0041f92b17c",
+  "task_name": "terminal-bench/mpsc-ring-ordering",
+  "trial_name": "mpsc-ring-ordering__6BFdLCm",
+  "trial_uri": "file:///Users/alookikgupta/Downloads/terminus4.0/jobs/mpsc-ring-ordering-qc/cheat-mutex-v2/2026-12-15__14-32-18/mpsc-ring-ordering__6BFdLCm",
+  "task_id": {
+    "path": "/Users/alookikgupta/Downloads/terminus4.0/mpsc-ring-ordering"
+  },
+  "source": null,
+  "task_checksum": "6f5cdcd8bd325e85d4144bcd1e9af900bc77c4c7f40552083efdae47f627c42e",
+  "config": {
+    "task": {
+      "path": "/Users/alookikgupta/Downloads/terminus4.0/mpsc-ring-ordering",
+      "git_url": null,
+      "git_commit_id": null,
+      "name": null,
+      "ref": null,
+      "overwrite": false,
+      "download_dir": null,
+      "source": null
+    },
+    "trial_name": "mpsc-ring-ordering__6BFdLCm",
+    "trials_dir": "/Users/alookikgupta/Downloads/terminus4.0/jobs/mpsc-ring-ordering-qc/cheat-mutex-v2/2026-12-15__14-32-18",
+    "install_only": false,
+    "timeout_multiplier": 1.0,
+    "agent_timeout_multiplier": null,
+    "verifier_timeout_multiplier": null,
+    "agent_setup_timeout_multiplier": null,
+    "environment_build_timeout_multiplier": null,
+    "agent": {
+      "name": "oracle",
+      "import_path": null,
+      "model_name": null,
+      "n_concurrent": null,
+      "concurrency_group": null,
+      "skills": [],
+      "override_timeout_sec": null,
+      "override_setup_timeout_sec": null,
+      "max_timeout_sec": null,
+      "resume_trajectory": false,
+      "load_trajectory": null,
+      "extra_allowed_hosts": [],
+      "kwargs": {},
+      "mcp_servers": []
+    },
+    "user_agent": null,
+    "environment": {
+      "type": "docker",
+      "import_path": null,
+      "force_build": false,
+      "delete": true,
+      "cpu_enforcement_policy": "auto",
+      "memory_enforcement_policy": "auto",
+      "override_cpus": null,
+      "override_memory_mb": null,
+      "override_storage_mb": null,
+      "override_gpus": null,
+      "override_tpu": null,
+      "mounts": null,
+      "extra_docker_compose": [],
+      "kwargs": {},
+      "extra_allowed_hosts": []
+    },
+    "verifier": {
+      "override_timeout_sec": null,
+      "max_timeout_sec": null,
+      "disable": false
+    },
+    "artifacts": [],
+    "extra_instruction_paths": [],
+    "extra_instructions": [],
+    "job_id": "9fddd96c-8569-4617-996c-eb80808bfc4b",
+    "source_trial": null
+  },
+  "agent_info": {
+    "name": "oracle",
+    "version": "1.0.0",
+    "model_info": null
+  },
+  "agent_result": {
+    "n_input_tokens": null,
+    "n_cache_tokens": null,
+    "n_output_tokens": null,
+    "cost_usd": null,
+    "rollout_details": null,
+    "metadata": null
+  },
+  "verifier_result": {
+    "rewards": {
+      "reward": 0.0
+    }
+  },
+  "verifier_environment_mode": "separate",
+  "exception_info": null,
+  "started_at": "2026-12-15T09:02:19.205360Z",
+  "finished_at": "2026-12-15T09:02:33.460303Z",
+  "environment_setup": {
+    "started_at": "2026-12-15T09:02:19.234945Z",
+    "finished_at": "2026-12-15T09:02:20.776279Z"
+  },
+  "agent_setup": {
+    "started_at": "2026-12-15T09:02:20.776364Z",
+    "finished_at": "2026-12-15T09:02:20.776442Z"
+  },
+  "agent_execution": {
+    "started_at": "2026-12-15T09:02:20.776568Z",
+    "finished_at": "2026-12-15T09:02:20.944628Z"
+  },
+  "verifier": {
+    "started_at": "2026-12-15T09:02:24.687549Z",
+    "finished_at": "2026-12-15T09:02:33.460259Z"
+  },
+  "step_results": null,
+  "task_digest": "d34e98cbac68c50168cb74c95364a2ca80113eac0c83cc417129b2ccc246fdee"
+}

@@ -1,0 +1,13 @@
+{
+    "task": {
+        "path": "/Users/alookikgupta/Downloads/terminus4.0/mpsc-ring-ordering"
+    },
+    "trial_name": "mpsc-ring-ordering__uc2BoGv",
+    "trials_dir": "/Users/alookikgupta/Downloads/terminus4.0/jobs/mpsc-ring-ordering-qc/gemini35flash-lite-k3-v2/2026-12-15__14-32-40",
+    "agent_timeout_multiplier": 0.05,
+    "agent": {
+        "name": "terminus-2",
+        "model_name": "gemini/gemini-3.5-flash-lite"
+    },
+    "job_id": "08147536-f16b-4962-a41c-9b2e05b651a9"
+}

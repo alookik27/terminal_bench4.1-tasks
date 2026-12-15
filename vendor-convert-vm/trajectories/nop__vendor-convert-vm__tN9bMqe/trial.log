@@ -1,0 +1,24 @@
+Skipping image OS validation for hb__573565027a3ec4b94b221a8cf1241cc9: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/workspace/impl/convert.py' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/Users/alookikgupta/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/trial/artifact_handler.py", line 351, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "/Users/alookikgupta/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 1057, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/Users/alookikgupta/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 1042, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/Users/alookikgupta/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "/Users/alookikgupta/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker.py", line 656, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment vendor-convert-vm. Command: docker compose --project-name vendor-convert-vm__tn9bmqe__env --project-directory /Users/alookikgupta/Downloads/terminus4.0/vendor-convert-vm/environment -f /private/var/folders/8q/9by81lkj78z4tsr55n8cdg0w0000gn/T/tmpzv1jhmmt/vendor-convert-vm__tN9bMqe__env-docker-compose-resources.json -f /Users/alookikgupta/.local/share/uv/tools/harbor/lib/python3.14/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /private/var/folders/8q/9by81lkj78z4tsr55n8cdg0w0000gn/T/tmpphk80kt_/docker-compose-environment.json -f /private/var/folders/8q/9by81lkj78z4tsr55n8cdg0w0000gn/T/tmpcw53wyte/docker-compose-mounts.json cp main:/workspace/impl/convert.py /Users/alookikgupta/Downloads/terminus4.0/jobs/vendor-convert-vm-rebind2/nop/2026-12-15__12-31-17/vendor-convert-vm__tN9bMqe/artifacts/workspace/impl/convert.py. Return code: 1. Stdout:  vendor-convert-vm__tn9bmqe__env-main-1 Copying vendor-convert-vm__tn9bmqe__env-main-1:/workspace/impl/convert.py to /Users/alookikgupta/Downloads/terminus4.0/jobs/vendor-convert-vm-rebind2/nop/2026-12-15__12-31-17/vendor-convert-vm__tN9bMqe/artifacts/workspace/impl/convert.py
+Error response from daemon: Could not find the file /workspace/impl/convert.py in container f2c5a24117308bad5199b2f6cac3c3d91302fa07e93d42920d46c6b1b543aebd
+. Stderr: None. 
+Skipping image OS validation for hb__50c94c2ee1e06f5adcd9ed63c618a8b8: docker inspect returned 1

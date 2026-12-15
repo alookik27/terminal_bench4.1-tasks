@@ -1,0 +1,35 @@
+schema_version = "1.4"
+name = "vendor-convert-vm"
+artifacts = ["/workspace/impl/convert.py"]
+
+[task]
+name = "terminal-bench/vendor-convert-vm"
+
+[metadata]
+author_name = "alookik gupta"
+author_email = ""
+category = "Security"
+subcategory = "Reverse engineering"
+tags = ["python", "reverse-engineering", "binary-analysis", "bytecode-vm", "checksum"]
+languages = ["python"]
+difficulty = "advanced"
+expert_time_estimate_hours = 4
+difficulty_explanation = "The same payload converts differently depending on earlier frames, checkpoint restores, and channel selection. A late validation failure must discard tentative decoder and VM updates while keeping already accepted output. Difficulty is the protocol and VM, not the sandbox."
+solution_explanation = "Trace the 28 instruction handlers and keep packet decoding separate from the three transformation programs. Paired streams isolate dictionary updates, checkpoint lifetime, and sequence advancement without copying the vendor binary."
+verification_explanation = "The separate verifier re-runs the submitted script on sealed hex vectors captured from the compiled converter. Each row checks exact stdout bytes and exit status, including malformed frames, history-dependent suffixes, and size limits. Sample files in the agent image are a subset; most vectors are held out. A 60-second subprocess cap is only a hang guard and is not a performance bar."
+relevant_experience = "Production work replacing vendor telemetry converters with portable codecs, including framed streams, per-channel dictionaries, and byte-stable checksums."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 28800
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0

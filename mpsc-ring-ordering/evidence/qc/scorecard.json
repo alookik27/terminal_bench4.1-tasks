@@ -1,0 +1,17 @@
+{
+  "task": "mpsc-ring-ordering",
+  "scale": "100_point_internal_qc",
+  "revision": "harden_v2",
+  "total": 88,
+  "verdict": "go",
+  "categories": [
+    {"name": "Instruction clarity / sufficiency", "score": 9, "max": 10, "note": "Outcomes only; lock-free constraint; no order/layout checklist"},
+    {"name": "Oracle / NOP / adversarial", "score": 19, "max": 20, "note": "Oracle 1.0×3; NOP 0; mutex cheat 0"},
+    {"name": "Verifier isolation", "score": 14, "max": 15, "note": "separate + setpriv 12000 + chmod 700"},
+    {"name": "Anti-cheat / originality", "score": 13, "max": 15, "note": "Non-Vyukov ticket/turn; held-out pressure; residual atomic-spinlock risk"},
+    {"name": "Package / metadata", "score": 12, "max": 15, "note": "Digest-pin; taxonomy; author/email/README still screen majors"},
+    {"name": "Agent calibration", "score": 12, "max": 15, "note": "Flash-lite 0/2 post-harden; no GPT-5.6×5"},
+    {"name": "Difficulty / anti-saturation", "score": 9, "max": 10, "note": "Flash collapsed 3/3→0/2; frontier still unmeasured"}
+  ],
+  "delta_vs_v1": "+6 (difficulty/originality recovered; flash no longer saturates locally)"
+}

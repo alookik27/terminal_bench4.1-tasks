@@ -1,0 +1,37 @@
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+_________________________ test_no_blocking_primitives __________________________
+
+    def test_no_blocking_primitives():
+        """Token ban plus nm -u reject mutexes and condition variables."""
+        require_working_queue()
+        assert QUEUE_HPP.is_file(), f"Missing {QUEUE_HPP}"
+        cleaned = strip_comments_and_strings(QUEUE_HPP.read_text())
+    
+        exact_banned = [
+            "mutex",
+            "condition_variable",
+            "atomic_flag",
+            "pthread_mutex",
+            "pthread_spin",
+            "lock_guard",
+            "unique_lock",
+            "scoped_lock",
+        ]
+        for tok in exact_banned:
+>           assert not re.search(rf"\b{re.escape(tok)}\b", cleaned), f"Banned token found: {tok}"
+E           AssertionError: Banned token found: mutex
+E           assert not <re.Match object; span=(59, 64), match='mutex'>
+E            +  where <re.Match object; span=(59, 64), match='mutex'> = <function search at 0xffff93cc4720>('\\bmutex\\b', '#pragma once\n#include <array>\n#include <cstddef>\n#include <mutex>\n\ntemplate <typename T, std::size_t N>\nclass Q...vate:\n    std::mutex mu_;\n    std::array<T, N> buf_{};\n    std::size_t head_ = 0;\n    std::size_t size_ = 0;\n};\n')
+E            +    where <function search at 0xffff93cc4720> = re.search
+
+test_outputs.py:147: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_integrity
+PASSED test_outputs.py::test_per_producer_order
+PASSED test_outputs.py::test_tiny_ring_wraparound
+PASSED test_outputs.py::test_pressure_tiny_ring
+PASSED test_outputs.py::test_tsan_clean
+FAILED test_outputs.py::test_no_blocking_primitives - AssertionError: Banned ...
+1 failed, 5 passed in 3.18s

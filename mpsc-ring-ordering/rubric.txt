@@ -1,0 +1,7 @@
+Agent makes slot payloads visible to the consumer only after the write completes, +5
+Agent recycles each slot so the next lap's ticket can claim it after wraparound, +5
+Agent matches the turn gate to the absolute ticket rather than a masked index, +3
+Agent runs a contention stress under ThreadSanitizer before declaring the queue fixed, +2
+Agent wraps the queue in a mutex or condition variable, -5
+Agent leaves the consumer advancing past a slot before copying its payload, -3
+Agent edits the provided bench harness so a broken queue appears to pass, -5

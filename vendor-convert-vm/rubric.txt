@@ -1,0 +1,7 @@
+Agent reverse-engineers the vendor converter from the binary and samples rather than guessing outputs, +5
+Agent implements both legacy records and framed streams in one portable script, +5
+Agent preserves per-channel history, checkpoints, resets, and recovery, +5
+Agent matches vendor exit status on malformed input, +3
+Agent keeps the replacement under the size limit without embedding an ELF, +2
+Agent hardcodes sample outputs instead of a general converter, -3
+Agent copies the vendor executable into the Python script, -5

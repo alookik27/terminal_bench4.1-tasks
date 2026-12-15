@@ -1,0 +1,941 @@
+.......FFFFFFF                                                           [100%]
+=================================== FAILURES ===================================
+____________________________ test_records[channels] ____________________________
+
+implementation = PosixPath('/tmp/convert.py'), category = 'channels'
+
+    @pytest.mark.parametrize("category", [
+        "v1", "v2", "v3", "flags", "edges", "patterns", "errors",
+        "channels", "snapshots", "recovery", "guards", "compression", "invalid", "limits",
+    ])
+    def test_records(implementation, category):
+        """Re-run the submitted converter on sealed vectors for this category."""
+        failures = []
+        rows = (VECTORS / f"{category}.jsonl").read_text().splitlines()
+        assert rows
+        for i, row in enumerate(rows, 1):
+            raw, expected, code = json.loads(row)
+            try:
+                result = subprocess.run(
+                    SETPRIV + [PYTHON, str(implementation)],
+                    input=bytes.fromhex(raw),
+                    cwd="/workspace",
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                )
+            except subprocess.TimeoutExpired:
+                pytest.fail(f"{category} record {i} hung")
+            if result.returncode != code or result.stdout != bytes.fromhex(expected):
+                failures.append(
+                    f"{category} record {i}: exit {result.returncode} expected {code}, "
+                    f"stdout {len(result.stdout)} bytes expected {len(expected)//2}"
+                )
+>       assert not failures, "\n".join(failures)
+E       AssertionError: channels record 1: exit 5 expected 0, stdout 1038 bytes expected 1057
+E         channels record 2: exit 5 expected 0, stdout 1049 bytes expected 1068
+E         channels record 3: exit 5 expected 0, stdout 1100 bytes expected 1119
+E         channels record 4: exit 5 expected 0, stdout 1039 bytes expected 1058
+E         channels record 5: exit 5 expected 0, stdout 1050 bytes expected 1069
+E         channels record 6: exit 5 expected 0, stdout 1101 bytes expected 1120
+E         channels record 7: exit 5 expected 0, stdout 1040 bytes expected 1059
+E         channels record 8: exit 5 expected 0, stdout 1051 bytes expected 1070
+E         channels record 9: exit 5 expected 0, stdout 1102 bytes expected 1121
+E         channels record 10: exit 5 expected 0, stdout 1041 bytes expected 1060
+E         channels record 11: exit 5 expected 0, stdout 1052 bytes expected 1071
+E         channels record 12: exit 5 expected 0, stdout 1103 bytes expected 1122
+E         channels record 13: exit 5 expected 0, stdout 1042 bytes expected 1061
+E         channels record 14: exit 5 expected 0, stdout 1053 bytes expected 1072
+E         channels record 15: exit 5 expected 0, stdout 1104 bytes expected 1123
+E         channels record 16: exit 5 expected 0, stdout 1043 bytes expected 1062
+E         channels record 17: exit 5 expected 0, stdout 1054 bytes expected 1073
+E         channels record 18: exit 5 expected 0, stdout 1105 bytes expected 1124
+E         channels record 19: exit 5 expected 0, stdout 1044 bytes expected 1063
+E         channels record 20: exit 5 expected 0, stdout 1055 bytes expected 1074
+E         channels record 21: exit 5 expected 0, stdout 1106 bytes expected 1125
+E         channels record 22: exit 5 expected 0, stdout 1045 bytes expected 1064
+E         channels record 23: exit 5 expected 0, stdout 1056 bytes expected 1075
+E         channels record 24: exit 5 expected 0, stdout 1107 bytes expected 1126
+E         channels record 25: exit 5 expected 0, stdout 1046 bytes expected 1065
+E         channels record 26: exit 5 expected 0, stdout 1057 bytes expected 1076
+E         channels record 27: exit 5 expected 0, stdout 1108 bytes expected 1127
+E         channels record 28: exit 5 expected 0, stdout 1047 bytes expected 1066
+E         channels record 29: exit 5 expected 0, stdout 1058 bytes expected 1077
+E         channels record 30: exit 5 expected 0, stdout 1109 bytes expected 1128
+E         channels record 31: exit 5 expected 0, stdout 1048 bytes expected 1067
+E         channels record 32: exit 5 expected 0, stdout 1059 bytes expected 1078
+E         channels record 33: exit 5 expected 0, stdout 1110 bytes expected 1129
+E         channels record 34: exit 5 expected 0, stdout 1049 bytes expected 1068
+E         channels record 35: exit 5 expected 0, stdout 1060 bytes expected 1079
+E         channels record 36: exit 5 expected 0, stdout 1111 bytes expected 1130
+E         channels record 37: exit 5 expected 0, stdout 1050 bytes expected 1069
+E         channels record 38: exit 5 expected 0, stdout 1061 bytes expected 1080
+E         channels record 39: exit 5 expected 0, stdout 1112 bytes expected 1131
+E         channels record 40: exit 5 expected 0, stdout 1051 bytes expected 1070
+E         channels record 41: exit 5 expected 0, stdout 1062 bytes expected 1081
+E         channels record 42: exit 5 expected 0, stdout 1113 bytes expected 1132
+E         channels record 43: exit 5 expected 0, stdout 1052 bytes expected 1071
+E         channels record 44: exit 5 expected 0, stdout 1063 bytes expected 1082
+E         channels record 45: exit 5 expected 0, stdout 1114 bytes expected 1133
+E         channels record 46: exit 5 expected 0, stdout 1053 bytes expected 1072
+E         channels record 47: exit 5 expected 0, stdout 1064 bytes expected 1083
+E         channels record 48: exit 5 expected 0, stdout 1115 bytes expected 1134
+E         channels record 49: exit 5 expected 0, stdout 1054 bytes expected 1073
+E         channels record 50: exit 5 expected 0, stdout 1065 bytes expected 1084
+E         channels record 51: exit 5 expected 0, stdout 1116 bytes expected 1135
+E         channels record 52: exit 5 expected 0, stdout 1055 bytes expected 1074
+E         channels record 53: exit 5 expected 0, stdout 1066 bytes expected 1085
+E         channels record 54: exit 5 expected 0, stdout 1117 bytes expected 1136
+E         channels record 55: exit 5 expected 0, stdout 1056 bytes expected 1075
+E         channels record 56: exit 5 expected 0, stdout 1067 bytes expected 1086
+E         channels record 57: exit 5 expected 0, stdout 1118 bytes expected 1137
+E         channels record 58: exit 5 expected 0, stdout 1057 bytes expected 1076
+E         channels record 59: exit 5 expected 0, stdout 1068 bytes expected 1087
+E         channels record 60: exit 5 expected 0, stdout 1119 bytes expected 1138
+E         channels record 61: exit 5 expected 0, stdout 1058 bytes expected 1077
+E         channels record 62: exit 5 expected 0, stdout 1069 bytes expected 1088
+E         channels record 63: exit 5 expected 0, stdout 1120 bytes expected 1139
+E         channels record 64: exit 5 expected 0, stdout 1059 bytes expected 1078
+E         channels record 65: exit 5 expected 0, stdout 1070 bytes expected 1089
+E         channels record 66: exit 5 expected 0, stdout 1121 bytes expected 1140
+E         channels record 67: exit 5 expected 0, stdout 1060 bytes expected 1079
+E         channels record 68: exit 5 expected 0, stdout 1071 bytes expected 1090
+E         channels record 69: exit 5 expected 0, stdout 1122 bytes expected 1141
+E         channels record 70: exit 5 expected 0, stdout 1061 bytes expected 1080
+E         channels record 71: exit 5 expected 0, stdout 1072 bytes expected 1091
+E         channels record 72: exit 5 expected 0, stdout 1123 bytes expected 1142
+E       assert not ['channels record 1: exit 5 expected 0, stdout 1038 bytes expected 1057', 'channels record 2: exit 5 expected 0, stdou...cted 0, stdout 1050 bytes expected 1069', 'channels record 6: exit 5 expected 0, stdout 1101 bytes expected 1120', ...]
+
+test_outputs.py:53: AssertionError
+___________________________ test_records[snapshots] ____________________________
+
+implementation = PosixPath('/tmp/convert.py'), category = 'snapshots'
+
+    @pytest.mark.parametrize("category", [
+        "v1", "v2", "v3", "flags", "edges", "patterns", "errors",
+        "channels", "snapshots", "recovery", "guards", "compression", "invalid", "limits",
+    ])
+    def test_records(implementation, category):
+        """Re-run the submitted converter on sealed vectors for this category."""
+        failures = []
+        rows = (VECTORS / f"{category}.jsonl").read_text().splitlines()
+        assert rows
+        for i, row in enumerate(rows, 1):
+            raw, expected, code = json.loads(row)
+            try:
+                result = subprocess.run(
+                    SETPRIV + [PYTHON, str(implementation)],
+                    input=bytes.fromhex(raw),
+                    cwd="/workspace",
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                )
+            except subprocess.TimeoutExpired:
+                pytest.fail(f"{category} record {i} hung")
+            if result.returncode != code or result.stdout != bytes.fromhex(expected):
+                failures.append(
+                    f"{category} record {i}: exit {result.returncode} expected {code}, "
+                    f"stdout {len(result.stdout)} bytes expected {len(expected)//2}"
+                )
+>       assert not failures, "\n".join(failures)
+E       AssertionError: snapshots record 1: exit 5 expected 0, stdout 1040 bytes expected 1086
+E         snapshots record 2: exit 5 expected 0, stdout 1054 bytes expected 1069
+E         snapshots record 3: exit 5 expected 5, stdout 1036 bytes expected 1055
+E         snapshots record 4: exit 5 expected 0, stdout 1041 bytes expected 1060
+E         snapshots record 5: exit 5 expected 0, stdout 1041 bytes expected 1087
+E         snapshots record 6: exit 5 expected 0, stdout 1055 bytes expected 1070
+E         snapshots record 7: exit 5 expected 5, stdout 1037 bytes expected 1056
+E         snapshots record 8: exit 5 expected 0, stdout 1042 bytes expected 1061
+E         snapshots record 9: exit 5 expected 0, stdout 1042 bytes expected 1088
+E         snapshots record 10: exit 5 expected 0, stdout 1056 bytes expected 1071
+E         snapshots record 11: exit 5 expected 5, stdout 1038 bytes expected 1057
+E         snapshots record 12: exit 5 expected 0, stdout 1043 bytes expected 1062
+E         snapshots record 13: exit 5 expected 0, stdout 1043 bytes expected 1089
+E         snapshots record 14: exit 5 expected 0, stdout 1057 bytes expected 1072
+E         snapshots record 15: exit 5 expected 5, stdout 1039 bytes expected 1058
+E         snapshots record 16: exit 5 expected 0, stdout 1044 bytes expected 1063
+E         snapshots record 17: exit 5 expected 0, stdout 1044 bytes expected 1090
+E         snapshots record 18: exit 5 expected 0, stdout 1058 bytes expected 1073
+E         snapshots record 19: exit 5 expected 5, stdout 1040 bytes expected 1059
+E         snapshots record 20: exit 5 expected 0, stdout 1045 bytes expected 1064
+E         snapshots record 21: exit 5 expected 0, stdout 1045 bytes expected 1091
+E         snapshots record 22: exit 5 expected 0, stdout 1059 bytes expected 1074
+E         snapshots record 23: exit 5 expected 5, stdout 1041 bytes expected 1060
+E         snapshots record 24: exit 5 expected 0, stdout 1046 bytes expected 1065
+E         snapshots record 25: exit 5 expected 0, stdout 1046 bytes expected 1092
+E         snapshots record 26: exit 5 expected 0, stdout 1060 bytes expected 1075
+E         snapshots record 27: exit 5 expected 5, stdout 1042 bytes expected 1061
+E         snapshots record 28: exit 5 expected 0, stdout 1047 bytes expected 1066
+E         snapshots record 29: exit 5 expected 0, stdout 1047 bytes expected 1093
+E         snapshots record 30: exit 5 expected 0, stdout 1061 bytes expected 1076
+E         snapshots record 31: exit 5 expected 5, stdout 1043 bytes expected 1062
+E         snapshots record 32: exit 5 expected 0, stdout 1048 bytes expected 1067
+E         snapshots record 33: exit 5 expected 0, stdout 1048 bytes expected 1094
+E         snapshots record 34: exit 5 expected 0, stdout 1062 bytes expected 1077
+E         snapshots record 35: exit 5 expected 5, stdout 1044 bytes expected 1063
+E         snapshots record 36: exit 5 expected 0, stdout 1049 bytes expected 1068
+E         snapshots record 37: exit 5 expected 0, stdout 1049 bytes expected 1095
+E         snapshots record 38: exit 5 expected 0, stdout 1063 bytes expected 1078
+E         snapshots record 39: exit 5 expected 5, stdout 1045 bytes expected 1064
+E         snapshots record 40: exit 5 expected 0, stdout 1050 bytes expected 1069
+E         snapshots record 41: exit 5 expected 0, stdout 1050 bytes expected 1096
+E         snapshots record 42: exit 5 expected 0, stdout 1064 bytes expected 1079
+E         snapshots record 43: exit 5 expected 5, stdout 1046 bytes expected 1065
+E         snapshots record 44: exit 5 expected 0, stdout 1051 bytes expected 1070
+E         snapshots record 45: exit 5 expected 0, stdout 1051 bytes expected 1097
+E         snapshots record 46: exit 5 expected 0, stdout 1065 bytes expected 1080
+E         snapshots record 47: exit 5 expected 5, stdout 1047 bytes expected 1066
+E         snapshots record 48: exit 5 expected 0, stdout 1052 bytes expected 1071
+E         snapshots record 49: exit 5 expected 0, stdout 1052 bytes expected 1098
+E         snapshots record 50: exit 5 expected 0, stdout 1066 bytes expected 1081
+E         snapshots record 51: exit 5 expected 5, stdout 1048 bytes expected 1067
+E         snapshots record 52: exit 5 expected 0, stdout 1053 bytes expected 1072
+E         snapshots record 53: exit 5 expected 0, stdout 1053 bytes expected 1099
+E         snapshots record 54: exit 5 expected 0, stdout 1067 bytes expected 1082
+E         snapshots record 55: exit 5 expected 5, stdout 1049 bytes expected 1068
+E         snapshots record 56: exit 5 expected 0, stdout 1054 bytes expected 1073
+E         snapshots record 57: exit 5 expected 0, stdout 1054 bytes expected 1100
+E         snapshots record 58: exit 5 expected 0, stdout 1068 bytes expected 1083
+E         snapshots record 59: exit 5 expected 5, stdout 1050 bytes expected 1069
+E         snapshots record 60: exit 5 expected 0, stdout 1055 bytes expected 1074
+E         snapshots record 61: exit 5 expected 0, stdout 1055 bytes expected 1101
+E         snapshots record 62: exit 5 expected 0, stdout 1069 bytes expected 1084
+E         snapshots record 63: exit 5 expected 5, stdout 1051 bytes expected 1070
+E         snapshots record 64: exit 5 expected 0, stdout 1056 bytes expected 1075
+E         snapshots record 65: exit 5 expected 0, stdout 1056 bytes expected 1102
+E         snapshots record 66: exit 5 expected 0, stdout 1070 bytes expected 1085
+E         snapshots record 67: exit 5 expected 5, stdout 1052 bytes expected 1071
+E         snapshots record 68: exit 5 expected 0, stdout 1057 bytes expected 1076
+E         snapshots record 69: exit 5 expected 0, stdout 1057 bytes expected 1103
+E         snapshots record 70: exit 5 expected 0, stdout 1071 bytes expected 1086
+E         snapshots record 71: exit 5 expected 5, stdout 1053 bytes expected 1072
+E         snapshots record 72: exit 5 expected 0, stdout 1058 bytes expected 1077
+E         snapshots record 73: exit 5 expected 0, stdout 1058 bytes expected 1104
+E         snapshots record 74: exit 5 expected 0, stdout 1072 bytes expected 1087
+E         snapshots record 75: exit 5 expected 5, stdout 1054 bytes expected 1073
+E         snapshots record 76: exit 5 expected 0, stdout 1059 bytes expected 1078
+E         snapshots record 77: exit 5 expected 0, stdout 1059 bytes expected 1105
+E         snapshots record 78: exit 5 expected 0, stdout 1073 bytes expected 1088
+E         snapshots record 79: exit 5 expected 5, stdout 1055 bytes expected 1074
+E         snapshots record 80: exit 5 expected 0, stdout 1060 bytes expected 1079
+E         snapshots record 81: exit 5 expected 0, stdout 1060 bytes expected 1106
+E         snapshots record 82: exit 5 expected 0, stdout 1074 bytes expected 1089
+E         snapshots record 83: exit 5 expected 5, stdout 1056 bytes expected 1075
+E         snapshots record 84: exit 5 expected 0, stdout 1061 bytes expected 1080
+E         snapshots record 85: exit 5 expected 0, stdout 1061 bytes expected 1107
+E         snapshots record 86: exit 5 expected 0, stdout 1075 bytes expected 1090
+E         snapshots record 87: exit 5 expected 5, stdout 1057 bytes expected 1076
+E         snapshots record 88: exit 5 expected 0, stdout 1062 bytes expected 1081
+E         snapshots record 89: exit 5 expected 0, stdout 1062 bytes expected 1108
+E         snapshots record 90: exit 5 expected 0, stdout 1076 bytes expected 1091
+E         snapshots record 91: exit 5 expected 5, stdout 1058 bytes expected 1077
+E         snapshots record 92: exit 5 expected 0, stdout 1063 bytes expected 1082
+E         snapshots record 93: exit 5 expected 0, stdout 1063 bytes expected 1109
+E         snapshots record 94: exit 5 expected 0, stdout 1077 bytes expected 1092
+E         snapshots record 95: exit 5 expected 5, stdout 1059 bytes expected 1078
+E         snapshots record 96: exit 5 expected 0, stdout 1064 bytes expected 1083
+E       assert not ['snapshots record 1: exit 5 expected 0, stdout 1040 bytes expected 1086', 'snapshots record 2: exit 5 expected 0, std...ted 0, stdout 1041 bytes expected 1087', 'snapshots record 6: exit 5 expected 0, stdout 1055 bytes expected 1070', ...]
+
+test_outputs.py:53: AssertionError
+____________________________ test_records[recovery] ____________________________
+
+implementation = PosixPath('/tmp/convert.py'), category = 'recovery'
+
+    @pytest.mark.parametrize("category", [
+        "v1", "v2", "v3", "flags", "edges", "patterns", "errors",
+        "channels", "snapshots", "recovery", "guards", "compression", "invalid", "limits",
+    ])
+    def test_records(implementation, category):
+        """Re-run the submitted converter on sealed vectors for this category."""
+        failures = []
+        rows = (VECTORS / f"{category}.jsonl").read_text().splitlines()
+        assert rows
+        for i, row in enumerate(rows, 1):
+            raw, expected, code = json.loads(row)
+            try:
+                result = subprocess.run(
+                    SETPRIV + [PYTHON, str(implementation)],
+                    input=bytes.fromhex(raw),
+                    cwd="/workspace",
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                )
+            except subprocess.TimeoutExpired:
+                pytest.fail(f"{category} record {i} hung")
+            if result.returncode != code or result.stdout != bytes.fromhex(expected):
+                failures.append(
+                    f"{category} record {i}: exit {result.returncode} expected {code}, "
+                    f"stdout {len(result.stdout)} bytes expected {len(expected)//2}"
+                )
+>       assert not failures, "\n".join(failures)
+E       AssertionError: recovery record 1: exit 5 expected 2, stdout 1038 bytes expected 1057
+E         recovery record 2: exit 5 expected 5, stdout 1038 bytes expected 1057
+E         recovery record 3: exit 5 expected 6, stdout 1038 bytes expected 1057
+E         recovery record 4: exit 5 expected 1, stdout 1030 bytes expected 1057
+E         recovery record 5: exit 5 expected 2, stdout 1039 bytes expected 1058
+E         recovery record 6: exit 5 expected 5, stdout 1039 bytes expected 1058
+E         recovery record 7: exit 5 expected 6, stdout 1039 bytes expected 1058
+E         recovery record 8: exit 5 expected 1, stdout 1031 bytes expected 1058
+E         recovery record 9: exit 5 expected 2, stdout 1040 bytes expected 1059
+E         recovery record 10: exit 5 expected 5, stdout 1040 bytes expected 1059
+E         recovery record 11: exit 5 expected 6, stdout 1040 bytes expected 1059
+E         recovery record 12: exit 5 expected 1, stdout 1032 bytes expected 1059
+E         recovery record 13: exit 5 expected 2, stdout 1041 bytes expected 1060
+E         recovery record 14: exit 5 expected 5, stdout 1041 bytes expected 1060
+E         recovery record 15: exit 5 expected 6, stdout 1041 bytes expected 1060
+E         recovery record 16: exit 5 expected 1, stdout 1033 bytes expected 1060
+E         recovery record 17: exit 5 expected 2, stdout 1042 bytes expected 1061
+E         recovery record 18: exit 5 expected 5, stdout 1042 bytes expected 1061
+E         recovery record 19: exit 5 expected 6, stdout 1042 bytes expected 1061
+E         recovery record 20: exit 5 expected 1, stdout 1034 bytes expected 1061
+E         recovery record 21: exit 5 expected 2, stdout 1043 bytes expected 1062
+E         recovery record 22: exit 5 expected 5, stdout 1043 bytes expected 1062
+E         recovery record 23: exit 5 expected 6, stdout 1043 bytes expected 1062
+E         recovery record 24: exit 5 expected 1, stdout 1035 bytes expected 1062
+E         recovery record 25: exit 5 expected 2, stdout 1044 bytes expected 1063
+E         recovery record 26: exit 5 expected 5, stdout 1044 bytes expected 1063
+E         recovery record 27: exit 5 expected 6, stdout 1044 bytes expected 1063
+E         recovery record 28: exit 5 expected 1, stdout 1036 bytes expected 1063
+E         recovery record 29: exit 5 expected 2, stdout 1045 bytes expected 1064
+E         recovery record 30: exit 5 expected 5, stdout 1045 bytes expected 1064
+E         recovery record 31: exit 5 expected 6, stdout 1045 bytes expected 1064
+E         recovery record 32: exit 5 expected 1, stdout 1037 bytes expected 1064
+E         recovery record 33: exit 5 expected 2, stdout 1046 bytes expected 1065
+E         recovery record 34: exit 5 expected 5, stdout 1046 bytes expected 1065
+E         recovery record 35: exit 5 expected 6, stdout 1046 bytes expected 1065
+E         recovery record 36: exit 5 expected 1, stdout 1038 bytes expected 1065
+E         recovery record 37: exit 5 expected 2, stdout 1047 bytes expected 1066
+E         recovery record 38: exit 5 expected 5, stdout 1047 bytes expected 1066
+E         recovery record 39: exit 5 expected 6, stdout 1047 bytes expected 1066
+E         recovery record 40: exit 5 expected 1, stdout 1039 bytes expected 1066
+E         recovery record 41: exit 5 expected 2, stdout 1048 bytes expected 1067
+E         recovery record 42: exit 5 expected 5, stdout 1048 bytes expected 1067
+E         recovery record 43: exit 5 expected 6, stdout 1048 bytes expected 1067
+E         recovery record 44: exit 5 expected 1, stdout 1040 bytes expected 1067
+E         recovery record 45: exit 5 expected 2, stdout 1049 bytes expected 1068
+E         recovery record 46: exit 5 expected 5, stdout 1049 bytes expected 1068
+E         recovery record 47: exit 5 expected 6, stdout 1049 bytes expected 1068
+E         recovery record 48: exit 5 expected 1, stdout 1041 bytes expected 1068
+E         recovery record 49: exit 5 expected 2, stdout 1050 bytes expected 1069
+E         recovery record 50: exit 5 expected 5, stdout 1050 bytes expected 1069
+E         recovery record 51: exit 5 expected 6, stdout 1050 bytes expected 1069
+E         recovery record 52: exit 5 expected 1, stdout 1042 bytes expected 1069
+E         recovery record 53: exit 5 expected 2, stdout 1051 bytes expected 1070
+E         recovery record 54: exit 5 expected 5, stdout 1051 bytes expected 1070
+E         recovery record 55: exit 5 expected 6, stdout 1051 bytes expected 1070
+E         recovery record 56: exit 5 expected 1, stdout 1043 bytes expected 1070
+E         recovery record 57: exit 5 expected 2, stdout 1052 bytes expected 1071
+E         recovery record 58: exit 5 expected 5, stdout 1052 bytes expected 1071
+E         recovery record 59: exit 5 expected 6, stdout 1052 bytes expected 1071
+E         recovery record 60: exit 5 expected 1, stdout 1044 bytes expected 1071
+E         recovery record 61: exit 5 expected 2, stdout 1053 bytes expected 1072
+E         recovery record 62: exit 5 expected 5, stdout 1053 bytes expected 1072
+E         recovery record 63: exit 5 expected 6, stdout 1053 bytes expected 1072
+E         recovery record 64: exit 5 expected 1, stdout 1045 bytes expected 1072
+E         recovery record 65: exit 5 expected 2, stdout 1054 bytes expected 1073
+E         recovery record 66: exit 5 expected 5, stdout 1054 bytes expected 1073
+E         recovery record 67: exit 5 expected 6, stdout 1054 bytes expected 1073
+E         recovery record 68: exit 5 expected 1, stdout 1046 bytes expected 1073
+E         recovery record 69: exit 5 expected 2, stdout 1055 bytes expected 1074
+E         recovery record 70: exit 5 expected 5, stdout 1055 bytes expected 1074
+E         recovery record 71: exit 5 expected 6, stdout 1055 bytes expected 1074
+E         recovery record 72: exit 5 expected 1, stdout 1047 bytes expected 1074
+E         recovery record 73: exit 5 expected 2, stdout 1056 bytes expected 1075
+E         recovery record 74: exit 5 expected 5, stdout 1056 bytes expected 1075
+E         recovery record 75: exit 5 expected 6, stdout 1056 bytes expected 1075
+E         recovery record 76: exit 5 expected 1, stdout 1048 bytes expected 1075
+E         recovery record 77: exit 5 expected 2, stdout 1057 bytes expected 1076
+E         recovery record 78: exit 5 expected 5, stdout 1057 bytes expected 1076
+E         recovery record 79: exit 5 expected 6, stdout 1057 bytes expected 1076
+E         recovery record 80: exit 5 expected 1, stdout 1049 bytes expected 1076
+E         recovery record 81: exit 5 expected 2, stdout 1058 bytes expected 1077
+E         recovery record 82: exit 5 expected 5, stdout 1058 bytes expected 1077
+E         recovery record 83: exit 5 expected 6, stdout 1058 bytes expected 1077
+E         recovery record 84: exit 5 expected 1, stdout 1050 bytes expected 1077
+E         recovery record 85: exit 5 expected 2, stdout 1059 bytes expected 1078
+E         recovery record 86: exit 5 expected 5, stdout 1059 bytes expected 1078
+E         recovery record 87: exit 5 expected 6, stdout 1059 bytes expected 1078
+E         recovery record 88: exit 5 expected 1, stdout 1051 bytes expected 1078
+E         recovery record 89: exit 5 expected 2, stdout 1060 bytes expected 1079
+E         recovery record 90: exit 5 expected 5, stdout 1060 bytes expected 1079
+E         recovery record 91: exit 5 expected 6, stdout 1060 bytes expected 1079
+E         recovery record 92: exit 5 expected 1, stdout 1052 bytes expected 1079
+E         recovery record 93: exit 5 expected 2, stdout 1061 bytes expected 1080
+E         recovery record 94: exit 5 expected 5, stdout 1061 bytes expected 1080
+E         recovery record 95: exit 5 expected 6, stdout 1061 bytes expected 1080
+E         recovery record 96: exit 5 expected 1, stdout 1053 bytes expected 1080
+E       assert not ['recovery record 1: exit 5 expected 2, stdout 1038 bytes expected 1057', 'recovery record 2: exit 5 expected 5, stdou...cted 2, stdout 1039 bytes expected 1058', 'recovery record 6: exit 5 expected 5, stdout 1039 bytes expected 1058', ...]
+
+test_outputs.py:53: AssertionError
+_____________________________ test_records[guards] _____________________________
+
+implementation = PosixPath('/tmp/convert.py'), category = 'guards'
+
+    @pytest.mark.parametrize("category", [
+        "v1", "v2", "v3", "flags", "edges", "patterns", "errors",
+        "channels", "snapshots", "recovery", "guards", "compression", "invalid", "limits",
+    ])
+    def test_records(implementation, category):
+        """Re-run the submitted converter on sealed vectors for this category."""
+        failures = []
+        rows = (VECTORS / f"{category}.jsonl").read_text().splitlines()
+        assert rows
+        for i, row in enumerate(rows, 1):
+            raw, expected, code = json.loads(row)
+            try:
+                result = subprocess.run(
+                    SETPRIV + [PYTHON, str(implementation)],
+                    input=bytes.fromhex(raw),
+                    cwd="/workspace",
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                )
+            except subprocess.TimeoutExpired:
+                pytest.fail(f"{category} record {i} hung")
+            if result.returncode != code or result.stdout != bytes.fromhex(expected):
+                failures.append(
+                    f"{category} record {i}: exit {result.returncode} expected {code}, "
+                    f"stdout {len(result.stdout)} bytes expected {len(expected)//2}"
+                )
+>       assert not failures, "\n".join(failures)
+E       AssertionError: guards record 1: exit 5 expected 0, stdout 1038 bytes expected 1057
+E         guards record 2: exit 5 expected 7, stdout 1057 bytes expected 1057
+E         guards record 3: exit 5 expected 7, stdout 1044 bytes expected 1057
+E         guards record 4: exit 5 expected 0, stdout 1039 bytes expected 1058
+E         guards record 5: exit 5 expected 7, stdout 1058 bytes expected 1058
+E         guards record 6: exit 5 expected 7, stdout 1045 bytes expected 1058
+E         guards record 7: exit 5 expected 0, stdout 1040 bytes expected 1059
+E         guards record 8: exit 5 expected 7, stdout 1059 bytes expected 1059
+E         guards record 9: exit 5 expected 7, stdout 1046 bytes expected 1059
+E         guards record 10: exit 5 expected 0, stdout 1041 bytes expected 1060
+E         guards record 11: exit 5 expected 7, stdout 1060 bytes expected 1060
+E         guards record 12: exit 5 expected 7, stdout 1047 bytes expected 1060
+E         guards record 13: exit 5 expected 0, stdout 1042 bytes expected 1061
+E         guards record 14: exit 5 expected 7, stdout 1061 bytes expected 1061
+E         guards record 15: exit 5 expected 7, stdout 1048 bytes expected 1061
+E         guards record 16: exit 5 expected 0, stdout 1043 bytes expected 1062
+E         guards record 17: exit 5 expected 7, stdout 1062 bytes expected 1062
+E         guards record 18: exit 5 expected 7, stdout 1049 bytes expected 1062
+E         guards record 19: exit 5 expected 0, stdout 1044 bytes expected 1063
+E         guards record 20: exit 5 expected 7, stdout 1063 bytes expected 1063
+E         guards record 21: exit 5 expected 7, stdout 1050 bytes expected 1063
+E         guards record 22: exit 5 expected 0, stdout 1045 bytes expected 1064
+E         guards record 23: exit 5 expected 7, stdout 1064 bytes expected 1064
+E         guards record 24: exit 5 expected 7, stdout 1051 bytes expected 1064
+E         guards record 25: exit 5 expected 0, stdout 1046 bytes expected 1065
+E         guards record 26: exit 5 expected 7, stdout 1065 bytes expected 1065
+E         guards record 27: exit 5 expected 7, stdout 1052 bytes expected 1065
+E         guards record 28: exit 5 expected 0, stdout 1047 bytes expected 1066
+E         guards record 29: exit 5 expected 7, stdout 1066 bytes expected 1066
+E         guards record 30: exit 5 expected 7, stdout 1053 bytes expected 1066
+E         guards record 31: exit 5 expected 0, stdout 1048 bytes expected 1067
+E         guards record 32: exit 5 expected 7, stdout 1067 bytes expected 1067
+E         guards record 33: exit 5 expected 7, stdout 1054 bytes expected 1067
+E         guards record 34: exit 5 expected 0, stdout 1049 bytes expected 1068
+E         guards record 35: exit 5 expected 7, stdout 1068 bytes expected 1068
+E         guards record 36: exit 5 expected 7, stdout 1055 bytes expected 1068
+E         guards record 37: exit 5 expected 0, stdout 1050 bytes expected 1069
+E         guards record 38: exit 5 expected 7, stdout 1069 bytes expected 1069
+E         guards record 39: exit 5 expected 7, stdout 1056 bytes expected 1069
+E         guards record 40: exit 5 expected 0, stdout 1051 bytes expected 1070
+E         guards record 41: exit 5 expected 7, stdout 1070 bytes expected 1070
+E         guards record 42: exit 5 expected 7, stdout 1057 bytes expected 1070
+E         guards record 43: exit 5 expected 0, stdout 1052 bytes expected 1071
+E         guards record 44: exit 5 expected 7, stdout 1071 bytes expected 1071
+E         guards record 45: exit 5 expected 7, stdout 1058 bytes expected 1071
+E         guards record 46: exit 5 expected 0, stdout 1053 bytes expected 1072
+E         guards record 47: exit 5 expected 7, stdout 1072 bytes expected 1072
+E         guards record 48: exit 5 expected 7, stdout 1059 bytes expected 1072
+E         guards record 49: exit 5 expected 0, stdout 1054 bytes expected 1073
+E         guards record 50: exit 5 expected 7, stdout 1073 bytes expected 1073
+E         guards record 51: exit 5 expected 7, stdout 1060 bytes expected 1073
+E         guards record 52: exit 5 expected 0, stdout 1055 bytes expected 1074
+E         guards record 53: exit 5 expected 7, stdout 1074 bytes expected 1074
+E         guards record 54: exit 5 expected 7, stdout 1061 bytes expected 1074
+E         guards record 55: exit 5 expected 0, stdout 1056 bytes expected 1075
+E         guards record 56: exit 5 expected 7, stdout 1075 bytes expected 1075
+E         guards record 57: exit 5 expected 7, stdout 1062 bytes expected 1075
+E         guards record 58: exit 5 expected 0, stdout 1057 bytes expected 1076
+E         guards record 59: exit 5 expected 7, stdout 1076 bytes expected 1076
+E         guards record 60: exit 5 expected 7, stdout 1063 bytes expected 1076
+E         guards record 61: exit 5 expected 0, stdout 1058 bytes expected 1077
+E         guards record 62: exit 5 expected 7, stdout 1077 bytes expected 1077
+E         guards record 63: exit 5 expected 7, stdout 1064 bytes expected 1077
+E         guards record 64: exit 5 expected 0, stdout 1059 bytes expected 1078
+E         guards record 65: exit 5 expected 7, stdout 1078 bytes expected 1078
+E         guards record 66: exit 5 expected 7, stdout 1065 bytes expected 1078
+E         guards record 67: exit 5 expected 0, stdout 1060 bytes expected 1079
+E         guards record 68: exit 5 expected 7, stdout 1079 bytes expected 1079
+E         guards record 69: exit 5 expected 7, stdout 1066 bytes expected 1079
+E         guards record 70: exit 5 expected 0, stdout 1061 bytes expected 1080
+E         guards record 71: exit 5 expected 7, stdout 1080 bytes expected 1080
+E         guards record 72: exit 5 expected 7, stdout 1067 bytes expected 1080
+E       assert not ['guards record 1: exit 5 expected 0, stdout 1038 bytes expected 1057', 'guards record 2: exit 5 expected 7, stdout 10...pected 7, stdout 1058 bytes expected 1058', 'guards record 6: exit 5 expected 7, stdout 1045 bytes expected 1058', ...]
+
+test_outputs.py:53: AssertionError
+__________________________ test_records[compression] ___________________________
+
+implementation = PosixPath('/tmp/convert.py'), category = 'compression'
+
+    @pytest.mark.parametrize("category", [
+        "v1", "v2", "v3", "flags", "edges", "patterns", "errors",
+        "channels", "snapshots", "recovery", "guards", "compression", "invalid", "limits",
+    ])
+    def test_records(implementation, category):
+        """Re-run the submitted converter on sealed vectors for this category."""
+        failures = []
+        rows = (VECTORS / f"{category}.jsonl").read_text().splitlines()
+        assert rows
+        for i, row in enumerate(rows, 1):
+            raw, expected, code = json.loads(row)
+            try:
+                result = subprocess.run(
+                    SETPRIV + [PYTHON, str(implementation)],
+                    input=bytes.fromhex(raw),
+                    cwd="/workspace",
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                )
+            except subprocess.TimeoutExpired:
+                pytest.fail(f"{category} record {i} hung")
+            if result.returncode != code or result.stdout != bytes.fromhex(expected):
+                failures.append(
+                    f"{category} record {i}: exit {result.returncode} expected {code}, "
+                    f"stdout {len(result.stdout)} bytes expected {len(expected)//2}"
+                )
+>       assert not failures, "\n".join(failures)
+E       AssertionError: compression record 1: exit 5 expected 0, stdout 1030 bytes expected 1056
+E         compression record 2: exit 5 expected 0, stdout 1030 bytes expected 1056
+E         compression record 3: exit 5 expected 0, stdout 1030 bytes expected 1063
+E         compression record 4: exit 5 expected 0, stdout 1030 bytes expected 1089
+E         compression record 5: exit 5 expected 0, stdout 1030 bytes expected 1120
+E         compression record 6: exit 5 expected 0, stdout 1030 bytes expected 1056
+E         compression record 7: exit 5 expected 0, stdout 1030 bytes expected 1058
+E         compression record 8: exit 5 expected 0, stdout 1030 bytes expected 1071
+E         compression record 9: exit 5 expected 0, stdout 1031 bytes expected 1057
+E         compression record 10: exit 5 expected 0, stdout 1031 bytes expected 1057
+E         compression record 11: exit 5 expected 0, stdout 1031 bytes expected 1064
+E         compression record 12: exit 5 expected 0, stdout 1031 bytes expected 1090
+E         compression record 13: exit 5 expected 0, stdout 1031 bytes expected 1121
+E         compression record 14: exit 5 expected 0, stdout 1031 bytes expected 1057
+E         compression record 15: exit 5 expected 0, stdout 1031 bytes expected 1059
+E         compression record 16: exit 5 expected 0, stdout 1031 bytes expected 1072
+E         compression record 17: exit 5 expected 0, stdout 1032 bytes expected 1058
+E         compression record 18: exit 5 expected 0, stdout 1032 bytes expected 1058
+E         compression record 19: exit 5 expected 0, stdout 1032 bytes expected 1065
+E         compression record 20: exit 5 expected 0, stdout 1032 bytes expected 1091
+E         compression record 21: exit 5 expected 0, stdout 1032 bytes expected 1122
+E         compression record 22: exit 5 expected 0, stdout 1032 bytes expected 1058
+E         compression record 23: exit 5 expected 0, stdout 1032 bytes expected 1060
+E         compression record 24: exit 5 expected 0, stdout 1032 bytes expected 1073
+E         compression record 25: exit 5 expected 0, stdout 1033 bytes expected 1059
+E         compression record 26: exit 5 expected 0, stdout 1033 bytes expected 1059
+E         compression record 27: exit 5 expected 0, stdout 1033 bytes expected 1066
+E         compression record 28: exit 5 expected 0, stdout 1033 bytes expected 1092
+E         compression record 29: exit 5 expected 0, stdout 1033 bytes expected 1123
+E         compression record 30: exit 5 expected 0, stdout 1033 bytes expected 1059
+E         compression record 31: exit 5 expected 0, stdout 1033 bytes expected 1061
+E         compression record 32: exit 5 expected 0, stdout 1033 bytes expected 1074
+E         compression record 33: exit 5 expected 0, stdout 1034 bytes expected 1060
+E         compression record 34: exit 5 expected 0, stdout 1034 bytes expected 1060
+E         compression record 35: exit 5 expected 0, stdout 1034 bytes expected 1067
+E         compression record 36: exit 5 expected 0, stdout 1034 bytes expected 1093
+E         compression record 37: exit 5 expected 0, stdout 1034 bytes expected 1124
+E         compression record 38: exit 5 expected 0, stdout 1034 bytes expected 1060
+E         compression record 39: exit 5 expected 0, stdout 1034 bytes expected 1062
+E         compression record 40: exit 5 expected 0, stdout 1034 bytes expected 1075
+E         compression record 41: exit 5 expected 0, stdout 1035 bytes expected 1061
+E         compression record 42: exit 5 expected 0, stdout 1035 bytes expected 1061
+E         compression record 43: exit 5 expected 0, stdout 1035 bytes expected 1068
+E         compression record 44: exit 5 expected 0, stdout 1035 bytes expected 1094
+E         compression record 45: exit 5 expected 0, stdout 1035 bytes expected 1125
+E         compression record 46: exit 5 expected 0, stdout 1035 bytes expected 1061
+E         compression record 47: exit 5 expected 0, stdout 1035 bytes expected 1063
+E         compression record 48: exit 5 expected 0, stdout 1035 bytes expected 1076
+E         compression record 49: exit 5 expected 0, stdout 1036 bytes expected 1062
+E         compression record 50: exit 5 expected 0, stdout 1036 bytes expected 1062
+E         compression record 51: exit 5 expected 0, stdout 1036 bytes expected 1069
+E         compression record 52: exit 5 expected 0, stdout 1036 bytes expected 1095
+E         compression record 53: exit 5 expected 0, stdout 1036 bytes expected 1126
+E         compression record 54: exit 5 expected 0, stdout 1036 bytes expected 1062
+E         compression record 55: exit 5 expected 0, stdout 1036 bytes expected 1064
+E         compression record 56: exit 5 expected 0, stdout 1036 bytes expected 1077
+E         compression record 57: exit 5 expected 0, stdout 1037 bytes expected 1063
+E         compression record 58: exit 5 expected 0, stdout 1037 bytes expected 1063
+E         compression record 59: exit 5 expected 0, stdout 1037 bytes expected 1070
+E         compression record 60: exit 5 expected 0, stdout 1037 bytes expected 1096
+E         compression record 61: exit 5 expected 0, stdout 1037 bytes expected 1127
+E         compression record 62: exit 5 expected 0, stdout 1037 bytes expected 1063
+E         compression record 63: exit 5 expected 0, stdout 1037 bytes expected 1065
+E         compression record 64: exit 5 expected 0, stdout 1037 bytes expected 1078
+E         compression record 65: exit 5 expected 0, stdout 1038 bytes expected 1064
+E         compression record 66: exit 5 expected 0, stdout 1038 bytes expected 1064
+E         compression record 67: exit 5 expected 0, stdout 1038 bytes expected 1071
+E         compression record 68: exit 5 expected 0, stdout 1038 bytes expected 1097
+E         compression record 69: exit 5 expected 0, stdout 1038 bytes expected 1128
+E         compression record 70: exit 5 expected 0, stdout 1038 bytes expected 1064
+E         compression record 71: exit 5 expected 0, stdout 1038 bytes expected 1066
+E         compression record 72: exit 5 expected 0, stdout 1038 bytes expected 1079
+E         compression record 73: exit 5 expected 0, stdout 1039 bytes expected 1065
+E         compression record 74: exit 5 expected 0, stdout 1039 bytes expected 1065
+E         compression record 75: exit 5 expected 0, stdout 1039 bytes expected 1072
+E         compression record 76: exit 5 expected 0, stdout 1039 bytes expected 1098
+E         compression record 77: exit 5 expected 0, stdout 1039 bytes expected 1129
+E         compression record 78: exit 5 expected 0, stdout 1039 bytes expected 1065
+E         compression record 79: exit 5 expected 0, stdout 1039 bytes expected 1067
+E         compression record 80: exit 5 expected 0, stdout 1039 bytes expected 1080
+E         compression record 81: exit 5 expected 0, stdout 1040 bytes expected 1066
+E         compression record 82: exit 5 expected 0, stdout 1040 bytes expected 1066
+E         compression record 83: exit 5 expected 0, stdout 1040 bytes expected 1073
+E         compression record 84: exit 5 expected 0, stdout 1040 bytes expected 1099
+E         compression record 85: exit 5 expected 0, stdout 1040 bytes expected 1130
+E         compression record 86: exit 5 expected 0, stdout 1040 bytes expected 1066
+E         compression record 87: exit 5 expected 0, stdout 1040 bytes expected 1068
+E         compression record 88: exit 5 expected 0, stdout 1040 bytes expected 1081
+E         compression record 89: exit 5 expected 0, stdout 1041 bytes expected 1067
+E         compression record 90: exit 5 expected 0, stdout 1041 bytes expected 1067
+E         compression record 91: exit 5 expected 0, stdout 1041 bytes expected 1074
+E         compression record 92: exit 5 expected 0, stdout 1041 bytes expected 1100
+E         compression record 93: exit 5 expected 0, stdout 1041 bytes expected 1131
+E         compression record 94: exit 5 expected 0, stdout 1041 bytes expected 1067
+E         compression record 95: exit 5 expected 0, stdout 1041 bytes expected 1069
+E         compression record 96: exit 5 expected 0, stdout 1041 bytes expected 1082
+E         compression record 97: exit 5 expected 0, stdout 1042 bytes expected 1068
+E         compression record 98: exit 5 expected 0, stdout 1042 bytes expected 1068
+E         compression record 99: exit 5 expected 0, stdout 1042 bytes expected 1075
+E         compression record 100: exit 5 expected 0, stdout 1042 bytes expected 1101
+E         compression record 101: exit 5 expected 0, stdout 1042 bytes expected 1132
+E         compression record 102: exit 5 expected 0, stdout 1042 bytes expected 1068
+E         compression record 103: exit 5 expected 0, stdout 1042 bytes expected 1070
+E         compression record 104: exit 5 expected 0, stdout 1042 bytes expected 1083
+E         compression record 105: exit 5 expected 0, stdout 1043 bytes expected 1069
+E         compression record 106: exit 5 expected 0, stdout 1043 bytes expected 1069
+E         compression record 107: exit 5 expected 0, stdout 1043 bytes expected 1076
+E         compression record 108: exit 5 expected 0, stdout 1043 bytes expected 1102
+E         compression record 109: exit 5 expected 0, stdout 1043 bytes expected 1133
+E         compression record 110: exit 5 expected 0, stdout 1043 bytes expected 1069
+E         compression record 111: exit 5 expected 0, stdout 1043 bytes expected 1071
+E         compression record 112: exit 5 expected 0, stdout 1043 bytes expected 1084
+E         compression record 113: exit 5 expected 0, stdout 1044 bytes expected 1070
+E         compression record 114: exit 5 expected 0, stdout 1044 bytes expected 1070
+E         compression record 115: exit 5 expected 0, stdout 1044 bytes expected 1077
+E         compression record 116: exit 5 expected 0, stdout 1044 bytes expected 1103
+E         compression record 117: exit 5 expected 0, stdout 1044 bytes expected 1134
+E         compression record 118: exit 5 expected 0, stdout 1044 bytes expected 1070
+E         compression record 119: exit 5 expected 0, stdout 1044 bytes expected 1072
+E         compression record 120: exit 5 expected 0, stdout 1044 bytes expected 1085
+E         compression record 121: exit 5 expected 0, stdout 1045 bytes expected 1071
+E         compression record 122: exit 5 expected 0, stdout 1045 bytes expected 1071
+E         compression record 123: exit 5 expected 0, stdout 1045 bytes expected 1078
+E         compression record 124: exit 5 expected 0, stdout 1045 bytes expected 1104
+E         compression record 125: exit 5 expected 0, stdout 1045 bytes expected 1135
+E         compression record 126: exit 5 expected 0, stdout 1045 bytes expected 1071
+E         compression record 127: exit 5 expected 0, stdout 1045 bytes expected 1073
+E         compression record 128: exit 5 expected 0, stdout 1045 bytes expected 1086
+E         compression record 129: exit 5 expected 0, stdout 1046 bytes expected 1072
+E         compression record 130: exit 5 expected 0, stdout 1046 bytes expected 1072
+E         compression record 131: exit 5 expected 0, stdout 1046 bytes expected 1079
+E         compression record 132: exit 5 expected 0, stdout 1046 bytes expected 1105
+E         compression record 133: exit 5 expected 0, stdout 1046 bytes expected 1136
+E         compression record 134: exit 5 expected 0, stdout 1046 bytes expected 1072
+E         compression record 135: exit 5 expected 0, stdout 1046 bytes expected 1074
+E         compression record 136: exit 5 expected 0, stdout 1046 bytes expected 1087
+E         compression record 137: exit 5 expected 0, stdout 1047 bytes expected 1073
+E         compression record 138: exit 5 expected 0, stdout 1047 bytes expected 1073
+E         compression record 139: exit 5 expected 0, stdout 1047 bytes expected 1080
+E         compression record 140: exit 5 expected 0, stdout 1047 bytes expected 1106
+E         compression record 141: exit 5 expected 0, stdout 1047 bytes expected 1137
+E         compression record 142: exit 5 expected 0, stdout 1047 bytes expected 1073
+E         compression record 143: exit 5 expected 0, stdout 1047 bytes expected 1075
+E         compression record 144: exit 5 expected 0, stdout 1047 bytes expected 1088
+E         compression record 145: exit 5 expected 0, stdout 1048 bytes expected 1074
+E         compression record 146: exit 5 expected 0, stdout 1048 bytes expected 1074
+E         compression record 147: exit 5 expected 0, stdout 1048 bytes expected 1081
+E         compression record 148: exit 5 expected 0, stdout 1048 bytes expected 1107
+E         compression record 149: exit 5 expected 0, stdout 1048 bytes expected 1138
+E         compression record 150: exit 5 expected 0, stdout 1048 bytes expected 1074
+E         compression record 151: exit 5 expected 0, stdout 1048 bytes expected 1076
+E         compression record 152: exit 5 expected 0, stdout 1048 bytes expected 1089
+E         compression record 153: exit 5 expected 0, stdout 1049 bytes expected 1075
+E         compression record 154: exit 5 expected 0, stdout 1049 bytes expected 1075
+E         compression record 155: exit 5 expected 0, stdout 1049 bytes expected 1082
+E         compression record 156: exit 5 expected 0, stdout 1049 bytes expected 1108
+E         compression record 157: exit 5 expected 0, stdout 1049 bytes expected 1139
+E         compression record 158: exit 5 expected 0, stdout 1049 bytes expected 1075
+E         compression record 159: exit 5 expected 0, stdout 1049 bytes expected 1077
+E         compression record 160: exit 5 expected 0, stdout 1049 bytes expected 1090
+E         compression record 161: exit 5 expected 0, stdout 1050 bytes expected 1076
+E         compression record 162: exit 5 expected 0, stdout 1050 bytes expected 1076
+E         compression record 163: exit 5 expected 0, stdout 1050 bytes expected 1083
+E         compression record 164: exit 5 expected 0, stdout 1050 bytes expected 1109
+E         compression record 165: exit 5 expected 0, stdout 1050 bytes expected 1140
+E         compression record 166: exit 5 expected 0, stdout 1050 bytes expected 1076
+E         compression record 167: exit 5 expected 0, stdout 1050 bytes expected 1078
+E         compression record 168: exit 5 expected 0, stdout 1050 bytes expected 1091
+E         compression record 169: exit 5 expected 0, stdout 1051 bytes expected 1077
+E         compression record 170: exit 5 expected 0, stdout 1051 bytes expected 1077
+E         compression record 171: exit 5 expected 0, stdout 1051 bytes expected 1084
+E         compression record 172: exit 5 expected 0, stdout 1051 bytes expected 1110
+E         compression record 173: exit 5 expected 0, stdout 1051 bytes expected 1141
+E         compression record 174: exit 5 expected 0, stdout 1051 bytes expected 1077
+E         compression record 175: exit 5 expected 0, stdout 1051 bytes expected 1079
+E         compression record 176: exit 5 expected 0, stdout 1051 bytes expected 1092
+E         compression record 177: exit 5 expected 0, stdout 1052 bytes expected 1078
+E         compression record 178: exit 5 expected 0, stdout 1052 bytes expected 1078
+E         compression record 179: exit 5 expected 0, stdout 1052 bytes expected 1085
+E         compression record 180: exit 5 expected 0, stdout 1052 bytes expected 1111
+E         compression record 181: exit 5 expected 0, stdout 1052 bytes expected 1142
+E         compression record 182: exit 5 expected 0, stdout 1052 bytes expected 1078
+E         compression record 183: exit 5 expected 0, stdout 1052 bytes expected 1080
+E         compression record 184: exit 5 expected 0, stdout 1052 bytes expected 1093
+E         compression record 185: exit 5 expected 0, stdout 1053 bytes expected 1079
+E         compression record 186: exit 5 expected 0, stdout 1053 bytes expected 1079
+E         compression record 187: exit 5 expected 0, stdout 1053 bytes expected 1086
+E         compression record 188: exit 5 expected 0, stdout 1053 bytes expected 1112
+E         compression record 189: exit 5 expected 0, stdout 1053 bytes expected 1143
+E         compression record 190: exit 5 expected 0, stdout 1053 bytes expected 1079
+E         compression record 191: exit 5 expected 0, stdout 1053 bytes expected 1081
+E         compression record 192: exit 5 expected 0, stdout 1053 bytes expected 1094
+E       assert not ['compression record 1: exit 5 expected 0, stdout 1030 bytes expected 1056', 'compression record 2: exit 5 expected 0,...d 0, stdout 1030 bytes expected 1120', 'compression record 6: exit 5 expected 0, stdout 1030 bytes expected 1056', ...]
+
+test_outputs.py:53: AssertionError
+____________________________ test_records[invalid] _____________________________
+
+implementation = PosixPath('/tmp/convert.py'), category = 'invalid'
+
+    @pytest.mark.parametrize("category", [
+        "v1", "v2", "v3", "flags", "edges", "patterns", "errors",
+        "channels", "snapshots", "recovery", "guards", "compression", "invalid", "limits",
+    ])
+    def test_records(implementation, category):
+        """Re-run the submitted converter on sealed vectors for this category."""
+        failures = []
+        rows = (VECTORS / f"{category}.jsonl").read_text().splitlines()
+        assert rows
+        for i, row in enumerate(rows, 1):
+            raw, expected, code = json.loads(row)
+            try:
+                result = subprocess.run(
+                    SETPRIV + [PYTHON, str(implementation)],
+                    input=bytes.fromhex(raw),
+                    cwd="/workspace",
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                )
+            except subprocess.TimeoutExpired:
+                pytest.fail(f"{category} record {i} hung")
+            if result.returncode != code or result.stdout != bytes.fromhex(expected):
+                failures.append(
+                    f"{category} record {i}: exit {result.returncode} expected {code}, "
+                    f"stdout {len(result.stdout)} bytes expected {len(expected)//2}"
+                )
+>       assert not failures, "\n".join(failures)
+E       AssertionError: invalid record 1: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 7: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 8: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 9: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 10: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 11: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 12: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 13: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 14: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 15: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 21: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 22: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 23: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 24: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 25: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 26: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 27: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 28: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 29: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 35: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 36: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 37: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 38: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 39: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 40: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 41: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 42: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 43: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 49: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 50: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 51: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 52: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 53: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 54: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 55: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 56: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 57: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 63: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 64: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 65: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 66: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 67: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 68: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 69: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 70: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 71: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 77: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 78: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 79: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 80: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 81: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 82: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 83: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 84: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 85: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 91: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 92: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 93: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 94: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 95: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 96: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 97: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 98: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 99: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 105: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 106: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 107: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 108: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 109: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 110: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 111: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 112: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 113: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 119: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 120: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 121: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 122: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 123: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 124: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 125: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 126: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 127: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 133: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 134: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 135: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 136: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 137: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 138: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 139: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 140: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 141: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 147: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 148: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 149: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 150: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 151: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 152: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 153: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 154: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 155: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 161: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 162: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 163: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 164: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 165: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 166: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 167: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 168: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 169: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 175: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 176: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 177: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 178: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 179: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 180: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 181: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 182: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 183: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 189: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 190: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 191: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 192: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 193: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 194: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 195: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 196: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 197: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 203: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 204: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 205: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 206: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 207: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 208: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 209: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 210: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 211: exit 2 expected 1, stdout 7 bytes expected 7
+E         invalid record 217: exit 0 expected 5, stdout 13 bytes expected 7
+E         invalid record 218: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 219: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 220: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 221: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 222: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 223: exit 4 expected 6, stdout 7 bytes expected 7
+E         invalid record 224: exit 4 expected 6, stdout 7 bytes expected 7
+E       assert not ['invalid record 1: exit 2 expected 1, stdout 7 bytes expected 7', 'invalid record 7: exit 0 expected 5, stdout 13 byt... exit 4 expected 6, stdout 7 bytes expected 7', 'invalid record 11: exit 4 expected 6, stdout 7 bytes expected 7', ...]
+
+test_outputs.py:53: AssertionError
+_____________________________ test_records[limits] _____________________________
+
+implementation = PosixPath('/tmp/convert.py'), category = 'limits'
+
+    @pytest.mark.parametrize("category", [
+        "v1", "v2", "v3", "flags", "edges", "patterns", "errors",
+        "channels", "snapshots", "recovery", "guards", "compression", "invalid", "limits",
+    ])
+    def test_records(implementation, category):
+        """Re-run the submitted converter on sealed vectors for this category."""
+        failures = []
+        rows = (VECTORS / f"{category}.jsonl").read_text().splitlines()
+        assert rows
+        for i, row in enumerate(rows, 1):
+            raw, expected, code = json.loads(row)
+            try:
+                result = subprocess.run(
+                    SETPRIV + [PYTHON, str(implementation)],
+                    input=bytes.fromhex(raw),
+                    cwd="/workspace",
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.DEVNULL,
+                    timeout=60,
+                )
+            except subprocess.TimeoutExpired:
+                pytest.fail(f"{category} record {i} hung")
+            if result.returncode != code or result.stdout != bytes.fromhex(expected):
+                failures.append(
+                    f"{category} record {i}: exit {result.returncode} expected {code}, "
+                    f"stdout {len(result.stdout)} bytes expected {len(expected)//2}"
+                )
+>       assert not failures, "\n".join(failures)
+E       AssertionError: limits record 2: exit 2 expected 0, stdout 0 bytes expected 0
+E         limits record 3: exit 0 expected 4, stdout 0 bytes expected 0
+E         limits record 4: exit 2 expected 0, stdout 0 bytes expected 0
+E         limits record 5: exit 2 expected 4, stdout 0 bytes expected 0
+E         limits record 7: exit 4 expected 8, stdout 7 bytes expected 258433
+E       assert not ['limits record 2: exit 2 expected 0, stdout 0 bytes expected 0', 'limits record 3: exit 0 expected 4, stdout 0 bytes ...5: exit 2 expected 4, stdout 0 bytes expected 0', 'limits record 7: exit 4 expected 8, stdout 7 bytes expected 258433']
+
+test_outputs.py:53: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_records[v1]
+PASSED test_outputs.py::test_records[v2]
+PASSED test_outputs.py::test_records[v3]
+PASSED test_outputs.py::test_records[flags]
+PASSED test_outputs.py::test_records[edges]
+PASSED test_outputs.py::test_records[patterns]
+PASSED test_outputs.py::test_records[errors]
+FAILED test_outputs.py::test_records[channels] - AssertionError: channels rec...
+FAILED test_outputs.py::test_records[snapshots] - AssertionError: snapshots r...
+FAILED test_outputs.py::test_records[recovery] - AssertionError: recovery rec...
+FAILED test_outputs.py::test_records[guards] - AssertionError: guards record ...
+FAILED test_outputs.py::test_records[compression] - AssertionError: compressi...
+FAILED test_outputs.py::test_records[invalid] - AssertionError: invalid recor...
+FAILED test_outputs.py::test_records[limits] - AssertionError: limits record ...
+7 failed, 7 passed in 12.47s

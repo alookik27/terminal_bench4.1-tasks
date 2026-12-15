@@ -1,0 +1,18 @@
+..............                                                           [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_records[v1]
+PASSED test_outputs.py::test_records[v2]
+PASSED test_outputs.py::test_records[v3]
+PASSED test_outputs.py::test_records[flags]
+PASSED test_outputs.py::test_records[edges]
+PASSED test_outputs.py::test_records[patterns]
+PASSED test_outputs.py::test_records[errors]
+PASSED test_outputs.py::test_records[channels]
+PASSED test_outputs.py::test_records[snapshots]
+PASSED test_outputs.py::test_records[recovery]
+PASSED test_outputs.py::test_records[guards]
+PASSED test_outputs.py::test_records[compression]
+PASSED test_outputs.py::test_records[invalid]
+PASSED test_outputs.py::test_records[limits]
+14 passed in 10.13s

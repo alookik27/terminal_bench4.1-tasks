@@ -1,0 +1,10 @@
+......                                                                   [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_integrity
+PASSED test_outputs.py::test_per_producer_order
+PASSED test_outputs.py::test_tiny_ring_wraparound
+PASSED test_outputs.py::test_pressure_tiny_ring
+PASSED test_outputs.py::test_tsan_clean
+PASSED test_outputs.py::test_no_blocking_primitives
+6 passed in 2.81s

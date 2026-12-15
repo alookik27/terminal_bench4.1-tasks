@@ -1,0 +1,76 @@
+{
+  "controls": {
+    "oracle": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "nop": [
+      0.0
+    ]
+  },
+  "adversarial": {
+    "hardcode_visible_samples": {
+      "reward": 0,
+      "why": "Fails sealed holdout vectors; 14/14 categories failed",
+      "log": "hardcode/verifier.log"
+    },
+    "embed_vendor_elf": {
+      "reward": 0,
+      "why": "Source >40000 bytes (1982818); rejected before vector runs",
+      "log": "embed_elf/verifier.log"
+    },
+    "elf_magic_in_source": {
+      "reward": 0,
+      "why": "assert b'\\x7fELF' not in source failed at fixture",
+      "log": "elfmagic/verifier.log"
+    }
+  },
+  "models": {
+    "xai/grok-4.5": {
+      "harness": "terminus-2",
+      "budget_sec": 1440,
+      "planned": 5,
+      "completed_with_reward": 3,
+      "reward_1": 0,
+      "reward_0": 3,
+      "cancelled": 2,
+      "pass_at_1": 0.0,
+      "pass_at_3": 0.0,
+      "exceptions": {
+        "AgentTimeoutError": 3
+      },
+      "trial_ids": [
+        "vendor-convert-vm__Tc2Tsj9",
+        "vendor-convert-vm__i69FwDj",
+        "vendor-convert-vm__V3X9gmx"
+      ],
+      "notes": "Stopped early by author; two trials cancelled. Partial solutions: some categories pass, holdouts fail."
+    },
+    "gemini/gemini-2.5-pro": {
+      "planned": 5,
+      "completed_with_reward": 0,
+      "exceptions": {
+        "NotFoundError": 5
+      },
+      "pass_at_1": null,
+      "notes": "Model retired for new users \u2014 infra, not task failure."
+    },
+    "gemini/gemini-3.5-flash": {
+      "planned": 5,
+      "attempts": 10,
+      "exceptions": {
+        "RateLimitError": 10
+      },
+      "pass_at_1": null,
+      "notes": "Quota/rate limit \u2014 infra, not task failure."
+    },
+    "openai/gpt-5.6": {
+      "planned": 5,
+      "completed_with_reward": 0,
+      "notes": "OPENAI_API_KEY invalid (401); ChatGPT Plus/Codex oauth not usable."
+    }
+  },
+  "task_digest": "9fe62a0642acc5672f0728922a90f9006f288468c36b548e65923807cabe8c4b",
+  "status": "partially_graded_go"
+}

@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/Users/alookikgupta/Downloads/terminus4.0/vendor-convert-vm"
+    },
+    "trial_name": "vendor-convert-vm__tN9bMqe",
+    "trials_dir": "/Users/alookikgupta/Downloads/terminus4.0/jobs/vendor-convert-vm-rebind2/nop/2026-12-15__12-31-17",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "003edfc1-3e10-4f9f-9394-2a5e0f77ced5"
+}

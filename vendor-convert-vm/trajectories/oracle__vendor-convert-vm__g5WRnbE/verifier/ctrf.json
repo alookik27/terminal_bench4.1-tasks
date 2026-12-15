@@ -1,0 +1,197 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "0.0.0",
+    "timestamp": "2026-12-15T07:01:06.376783+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.1.1"
+        },
+        "summary": {
+            "tests": 14,
+            "passed": 14,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1797318056253,
+            "stop": 1797318066376
+        },
+        "environment": {
+            "buildName": "Pytest JSON CTRF Report",
+            "buildNumber": "000",
+            "buildUrl": "https://ctrf.io"
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 319,
+                "start": 1797318056258,
+                "stop": 1797318056577,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 462,
+                "start": 1797318056578,
+                "stop": 1797318057040,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 474,
+                "start": 1797318057040,
+                "stop": 1797318057514,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 223,
+                "start": 1797318057514,
+                "stop": 1797318057737,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 511,
+                "start": 1797318057737,
+                "stop": 1797318058248,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 229,
+                "start": 1797318058248,
+                "stop": 1797318058477,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 358,
+                "start": 1797318058477,
+                "stop": 1797318058835,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 718,
+                "start": 1797318058835,
+                "stop": 1797318059553,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 949,
+                "start": 1797318059553,
+                "stop": 1797318060502,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 948,
+                "start": 1797318060502,
+                "stop": 1797318061450,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 710,
+                "start": 1797318061450,
+                "stop": 1797318062160,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 1902,
+                "start": 1797318062160,
+                "stop": 1797318064062,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 1616,
+                "start": 1797318064062,
+                "stop": 1797318065678,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "passed",
+                "duration": 697,
+                "start": 1797318065678,
+                "stop": 1797318066375,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "tags": [
+                    "parametrize::category::['v1', 'v2', 'v3', 'flags', 'edges', 'patterns', 'errors', 'channels', 'snapshots', 'recovery', 'guards', 'compression', 'invalid', 'limits']"
+                ]
+            }
+        ]
+    }
+}

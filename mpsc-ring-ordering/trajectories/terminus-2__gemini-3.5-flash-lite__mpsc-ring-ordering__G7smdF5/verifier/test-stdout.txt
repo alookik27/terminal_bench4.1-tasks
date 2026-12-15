@@ -1,0 +1,166 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+________________________________ test_integrity ________________________________
+
+    def require_working_queue():
+        """Short fixed-seed integrity run so a broken queue fails every test."""
+        global _SMOKE_RESULT
+        if _SMOKE_RESULT is False:
+            pytest.fail("require_working_queue() failed (cached)")
+        if _SMOKE_RESULT is True:
+            return
+        bin_path = compile_harness("harness_smoke")
+        try:
+>           res = run_as_verifier([bin_path, "smoke"], timeout=30)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_outputs.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:20: in run_as_verifier
+    return subprocess.run(
+/root/.local/share/uv/python/cpython-3.11.18-linux-aarch64-gnu/lib/python3.11/subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.local/share/uv/python/cpython-3.11.18-linux-aarch64-gnu/lib/python3.11/subprocess.py:1209: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/root/.local/share/uv/python/cpython-3.11.18-linux-aarch64-gnu/lib/python3.11/subprocess.py:2116: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: -9 args: ['setpriv', '--reuid=12000', '--regid=12000', '...>
+endtime = 395.513685041, orig_timeout = 30, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['setpriv', '--reuid=12000', '--regid=12000', '--clear-groups', '--no-new-privs', '/tmp/verifier_build/harness_smoke', 'smoke']' timed out after 30 seconds
+
+/root/.local/share/uv/python/cpython-3.11.18-linux-aarch64-gnu/lib/python3.11/subprocess.py:1253: TimeoutExpired
+
+During handling of the above exception, another exception occurred:
+
+    def test_integrity():
+        """Four producers, fixed payloads with checksums: no loss or duplicates."""
+>       require_working_queue()
+
+test_outputs.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def require_working_queue():
+        """Short fixed-seed integrity run so a broken queue fails every test."""
+        global _SMOKE_RESULT
+        if _SMOKE_RESULT is False:
+            pytest.fail("require_working_queue() failed (cached)")
+        if _SMOKE_RESULT is True:
+            return
+        bin_path = compile_harness("harness_smoke")
+        try:
+            res = run_as_verifier([bin_path, "smoke"], timeout=30)
+        except subprocess.TimeoutExpired:
+            _SMOKE_RESULT = False
+>           pytest.fail("require_working_queue() timed out (likely deadlock)")
+E           Failed: require_working_queue() timed out (likely deadlock)
+
+test_outputs.py:73: Failed
+___________________________ test_per_producer_order ____________________________
+
+    def test_per_producer_order():
+        """Each producer's sequence numbers arrive strictly increasing."""
+>       require_working_queue()
+
+test_outputs.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def require_working_queue():
+        """Short fixed-seed integrity run so a broken queue fails every test."""
+        global _SMOKE_RESULT
+        if _SMOKE_RESULT is False:
+>           pytest.fail("require_working_queue() failed (cached)")
+E           Failed: require_working_queue() failed (cached)
+
+test_outputs.py:65: Failed
+__________________________ test_tiny_ring_wraparound ___________________________
+
+    def test_tiny_ring_wraparound():
+        """N=2 and N=4 rings survive enough laps to expose recycle bugs."""
+>       require_working_queue()
+
+test_outputs.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def require_working_queue():
+        """Short fixed-seed integrity run so a broken queue fails every test."""
+        global _SMOKE_RESULT
+        if _SMOKE_RESULT is False:
+>           pytest.fail("require_working_queue() failed (cached)")
+E           Failed: require_working_queue() failed (cached)
+
+test_outputs.py:65: Failed
+___________________________ test_pressure_tiny_ring ____________________________
+
+    def test_pressure_tiny_ring():
+        """Held-out shape: eight producers on an N=2 ring."""
+>       require_working_queue()
+
+test_outputs.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def require_working_queue():
+        """Short fixed-seed integrity run so a broken queue fails every test."""
+        global _SMOKE_RESULT
+        if _SMOKE_RESULT is False:
+>           pytest.fail("require_working_queue() failed (cached)")
+E           Failed: require_working_queue() failed (cached)
+
+test_outputs.py:65: Failed
+_______________________________ test_tsan_clean ________________________________
+
+    def test_tsan_clean():
+        """ThreadSanitizer build of the stress run reports zero data races."""
+>       require_working_queue()
+
+test_outputs.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def require_working_queue():
+        """Short fixed-seed integrity run so a broken queue fails every test."""
+        global _SMOKE_RESULT
+        if _SMOKE_RESULT is False:
+>           pytest.fail("require_working_queue() failed (cached)")
+E           Failed: require_working_queue() failed (cached)
+
+test_outputs.py:65: Failed
+_________________________ test_no_blocking_primitives __________________________
+
+    def test_no_blocking_primitives():
+        """Token ban plus nm -u reject mutexes and condition variables."""
+>       require_working_queue()
+
+test_outputs.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def require_working_queue():
+        """Short fixed-seed integrity run so a broken queue fails every test."""
+        global _SMOKE_RESULT
+        if _SMOKE_RESULT is False:
+>           pytest.fail("require_working_queue() failed (cached)")
+E           Failed: require_working_queue() failed (cached)
+
+test_outputs.py:65: Failed
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_integrity - Failed: require_working_queue() time...
+FAILED test_outputs.py::test_per_producer_order - Failed: require_working_que...
+FAILED test_outputs.py::test_tiny_ring_wraparound - Failed: require_working_q...
+FAILED test_outputs.py::test_pressure_tiny_ring - Failed: require_working_que...
+FAILED test_outputs.py::test_tsan_clean - Failed: require_working_queue() fai...
+FAILED test_outputs.py::test_no_blocking_primitives - Failed: require_working...
+6 failed in 30.46s

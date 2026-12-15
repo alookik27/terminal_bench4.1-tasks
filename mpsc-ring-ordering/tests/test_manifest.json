@@ -1,0 +1,10 @@
+{
+  "tests": [
+    "test_integrity",
+    "test_per_producer_order",
+    "test_tiny_ring_wraparound",
+    "test_pressure_tiny_ring",
+    "test_tsan_clean",
+    "test_no_blocking_primitives"
+  ]
+}

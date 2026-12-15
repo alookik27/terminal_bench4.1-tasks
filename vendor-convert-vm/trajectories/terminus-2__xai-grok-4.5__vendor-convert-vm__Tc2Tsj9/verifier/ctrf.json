@@ -1,0 +1,169 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "0.0.0",
+    "timestamp": "2026-12-15T07:51:21.194917+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.1.1"
+        },
+        "summary": {
+            "tests": 14,
+            "passed": 0,
+            "failed": 14,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1797321081167,
+            "stop": 1797321081194
+        },
+        "environment": {
+            "buildName": "Pytest JSON CTRF Report",
+            "buildNumber": "000",
+            "buildUrl": "https://ctrf.io"
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 5,
+                "start": 1797321081172,
+                "stop": 1797321081177,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081177,
+                "stop": 1797321081178,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 4,
+                "start": 1797321081178,
+                "stop": 1797321081182,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 2,
+                "start": 1797321081182,
+                "stop": 1797321081184,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081184,
+                "stop": 1797321081185,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081185,
+                "stop": 1797321081186,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081186,
+                "stop": 1797321081187,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081187,
+                "stop": 1797321081188,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081188,
+                "stop": 1797321081189,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081189,
+                "stop": 1797321081190,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081190,
+                "stop": 1797321081191,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081191,
+                "stop": 1797321081192,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081192,
+                "stop": 1797321081193,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            },
+            {
+                "name": "test_outputs.py::test_records",
+                "status": "failed",
+                "duration": 1,
+                "start": 1797321081193,
+                "stop": 1797321081194,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "@pytest.fixture(scope=\"session\")\n    def implementation():\n>       assert not SCRIPT.is_symlink() and SCRIPT.is_file(), f\"Missing {SCRIPT}\"\nE       AssertionError: Missing /workspace/impl/convert.py\nE       assert (not False and False)\nE        +  where False = is_symlink()\nE        +    where is_symlink = PosixPath('/workspace/impl/convert.py').is_symlink\nE        +  and   False = is_file()\nE        +    where is_file = PosixPath('/workspace/impl/convert.py').is_file\n\ntest_outputs.py:15: AssertionError"
+            }
+        ]
+    }
+}

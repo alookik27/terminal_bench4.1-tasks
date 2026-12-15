@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "/Users/alookikgupta/Downloads/terminus4.0/mpsc-ring-ordering"
+    },
+    "trial_name": "mpsc-ring-ordering__tjG9tEX",
+    "trials_dir": "/Users/alookikgupta/Downloads/terminus4.0/jobs/mpsc-ring-ordering-qc/nop-v2/2026-12-15__14-31-27",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "2610181f-079c-4346-bcb9-a5a6c7f96ffb"
+}

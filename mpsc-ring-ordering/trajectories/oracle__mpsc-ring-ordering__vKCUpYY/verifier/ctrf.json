@@ -1,0 +1,83 @@
+{
+    "reportFormat": "CTRF",
+    "specVersion": "0.0.0",
+    "timestamp": "2026-12-15T09:01:18.740048+00:00",
+    "generatedBy": "pytest",
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "9.1.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 6,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1797325275912,
+            "stop": 1797325278738
+        },
+        "environment": {
+            "buildName": "Pytest JSON CTRF Report",
+            "buildNumber": "000",
+            "buildUrl": "https://ctrf.io"
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_integrity",
+                "status": "passed",
+                "duration": 782,
+                "start": 1797325275918,
+                "stop": 1797325276700,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_per_producer_order",
+                "status": "passed",
+                "duration": 403,
+                "start": 1797325276700,
+                "stop": 1797325277103,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_tiny_ring_wraparound",
+                "status": "passed",
+                "duration": 474,
+                "start": 1797325277103,
+                "stop": 1797325277577,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_pressure_tiny_ring",
+                "status": "passed",
+                "duration": 487,
+                "start": 1797325277577,
+                "stop": 1797325278064,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_tsan_clean",
+                "status": "passed",
+                "duration": 541,
+                "start": 1797325278064,
+                "stop": 1797325278605,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_no_blocking_primitives",
+                "status": "passed",
+                "duration": 133,
+                "start": 1797325278605,
+                "stop": 1797325278738,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}
