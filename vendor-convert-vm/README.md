@@ -10,7 +10,7 @@
 | Difficulty (declared) | `advanced` — provisional (partial agent evidence) |
 | Package digest | Bound in `trajectories/*/task_digest.txt` |
 
-**Why “partially graded” (not “revision required”):** the grader is sound (oracle `1.0` ×3, NOP `0.0`, adversarial cheats `0.0`, sealed holdouts, isolation). Agent calibration is only partial (Grok ×3 timed out at reward 0 under a 1440s QC budget; Gemini/OpenAI blocked by infra/keys). That is enough to **go** with the package; remaining gaps are calibration depth, not a broken task.
+**Why “partially graded” :** the grader is sound (oracle `1.0` ×3, NOP `0.0`, adversarial cheats `0.0`, sealed holdouts, isolation). Agent calibration is only partial (Grok ×3 timed out at reward 0 under a 1440s QC budget; Gemini/OpenAI blocked by infra/keys). That is enough to **go** with the package; remaining gaps are calibration depth, not a broken task.
 
 **Green today:** oracle ×3, NOP, adversarial cheats, 1059 sealed vectors, `setpriv 12000`, digest-pinned images.
 
@@ -27,14 +27,6 @@
 | `uv` installer image | `ghcr.io/astral-sh/uv:0.13.15` (digest-pinned). Apache-2.0. |
 
 Preserve these notices when forking or republishing. Harbor is only the local runner used to execute trials; its software is not part of this task bundle.
-
-## Base commit
-
-| Reference | Value |
-|-----------|--------|
-| Git HEAD | *None* — repo has no commits yet; `vendor-convert-vm/` untracked |
-| Content pin | Static-screen task digest (excludes `trajectories/`) |
-| Control + agent trials | `trajectories/` with per-trial `task_digest.txt` |
 
 ## Run commands
 
