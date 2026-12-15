@@ -10,7 +10,7 @@
 | Difficulty (declared) | `advanced` — provisional (Gemini flash-lite **0/2** post-harden) |
 | Package digest | `d34e98cb…` (bound in `trajectories/*/task_digest.txt`) |
 
-**Why “partially graded” (not “revision required”):** the grader is sound (oracle `1.0` ×3, NOP `0.0`, mutex cheat `0.0`, sealed harness, isolation). Agent calibration is partial but directional — flash-lite collapsed from **3/3 → 0/2** after the ticket/turn harden. Remaining gaps are frontier depth (no GPT-5.6 ×5), not a broken task.
+**Why “partially graded”:** the grader is sound (oracle `1.0` ×3, NOP `0.0`, mutex cheat `0.0`, sealed harness, isolation). Agent calibration is partial but directional — flash-lite collapsed from **3/3 → 0/2** after the ticket/turn harden. Remaining gaps are frontier depth (no GPT-5.6 ×5), not a broken task.
 
 **Green today:** ticket/turn MPSC (non-Vyukov), interacting planted defects, held-out `pressure` run, `setpriv 12000`, digest-pinned images, packaged controls + Gemini fails.
 
@@ -27,14 +27,6 @@
 | `uv` installer | `ghcr.io/astral-sh/uv:0.13.15` digest-pinned (Apache-2.0). |
 
 Preserve these notices when forking or republishing. Harbor is only the local runner used to execute trials; its software is not part of this task bundle.
-
-## Base commit
-
-| Reference | Value |
-|-----------|--------|
-| Git HEAD | *None* — workspace uncommitted |
-| Content pin | Static-screen task digest (excludes `trajectories/`) |
-| Control + agent trials | `trajectories/` with per-trial `task_digest.txt` |
 
 ## Run commands
 
@@ -104,7 +96,7 @@ Infra errors are not task difficulty.
 | `gemini/gemini-3.5-flash-lite` | 3 | 2 | **0** | **0.00** | 1× `RateLimitError` |
 | `openai/gpt-5.6` | — | — | — | — | No valid API key |
 
-**Flash-lite pass@1 = 0/2 among completed trials** (post-harden). Pre-harden Vyukov package (3/3) is obsolete and not packaged.
+**Flash-lite pass@1 = 0/2 among completed trials**. Pre-harden Vyukov package (3/3) is obsolete and not packaged.
 
 ## Failure analysis
 
